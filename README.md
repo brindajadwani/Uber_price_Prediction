@@ -1,192 +1,193 @@
-# 🚗 Vehicle Damage Classification
+# 🚖 Uber Price Prediction Using Machine Learning
 
-A comparative analysis project for classifying vehicle damage severity using **Machine Learning** and **Deep Learning** models.
+A machine learning project focused on predicting Uber ride prices using historical ride data, feature engineering, and ensemble learning models.
 
-## 📌 Overview
+---
 
-Manual vehicle damage assessment for insurance claims and repair estimation is often:
+# 📌 Overview
 
-* Slow
-* Subjective
-* Expensive
+Uber uses **dynamic pricing**, where ride fares change based on multiple factors such as:
 
-This project automates the process by classifying vehicle damage into three categories:
+* Distance
+* Weather conditions
+* Time of day
+* Traffic conditions
+* Surge multiplier
+* Cab type
 
-* **Minor**
-* **Moderate**
-* **Severe**
-
-The project compares three different AI approaches to determine the most effective model.
+This project builds and compares multiple machine learning models to accurately predict Uber ride fares using historical ride data.
 
 ---
 
 # 🎯 Project Objective
 
-Build and evaluate models that can automatically classify vehicle damage severity from images.
+The goal of this project is to:
 
-The project compares:
-
-1. Traditional Machine Learning
-2. Custom Convolutional Neural Network (CNN)
-3. Transfer Learning using VGG16
+* Predict Uber ride prices accurately
+* Analyze factors affecting ride fares
+* Compare multiple machine learning regression models
+* Improve prediction performance using feature engineering techniques
 
 ---
 
 # 📂 Dataset
 
-* **Total Images:** 1,631
-* **Training Images:** 1,383
-* **Validation Images:** 248
-* **Image Size:** 224 × 224 pixels
+Dataset Source: Kaggle Uber Ride Dataset
 
-## Classes
+### Dataset Features
 
-* Minor Damage
-* Moderate Damage
-* Severe Damage
+* Distance
+* Cab Type
+* Weather Conditions
+* Surge Multiplier
+* Pickup & Drop-off Locations
+* Date & Time
+* Temperature
+* Humidity
+* Visibility
+* Precipitation
 
----
+### Dataset Size
 
-# 🛠️ Approaches Used
-
-## 1️⃣ Traditional Machine Learning
-
-### Model
-
-* Logistic Regression
-
-### Handcrafted Features
-
-* Mean RGB color values
-* Canny Edge Detection
-* Histogram of Oriented Gradients (HOG)
-
-### Purpose
-
-Acts as a baseline model to compare against deep learning methods.
+* Original Dataset: 600,000+ records
+* Uber-only records after filtering: ~350,000
 
 ---
 
-## 2️⃣ Custom CNN
+# 🛠️ Technologies Used
 
-A Convolutional Neural Network built from scratch.
-
-### Architecture Features
-
-* 4 Convolution Blocks
-* Batch Normalization
-* Max Pooling
-* Dropout Regularization
-* Global Average Pooling
-* Dense Classification Layer
-
-### Input Shape
-
-224 × 224 × 3
-
-### Output
-
-3-class Softmax Classification
+* Python
+* Pandas
+* NumPy
+* Scikit-learn
+* XGBoost
+* Matplotlib
+* Seaborn
+* Jupyter Notebook
 
 ---
 
-## 3️⃣ Transfer Learning (VGG16)
+# 🔍 Data Preprocessing
 
-Used a pre-trained VGG16 model trained on ImageNet.
+The dataset underwent multiple preprocessing steps:
 
-### Strategy
+## ✅ Data Cleaning
 
-#### Phase 1
+* Handling missing values using mean & median imputation
+* Removing Lyft rides
+* Outlier detection using boxplots
 
-* Freeze VGG16 layers
-* Train custom classifier head
+## ✅ Feature Engineering
 
-#### Phase 2
+* Label Encoding for categorical variables
+* Min-Max Scaling
+* Log Transformation for skewed price distribution
 
-* Unfreeze last VGG16 blocks
-* Fine-tune with low learning rate
+## ✅ Time-based Features
 
-### Custom Head
+Timestamp was split into:
 
-* GlobalAveragePooling2D
-* Dense Layers
-* Batch Normalization
-* Dropout
-* Softmax Output Layer
-
----
-
-# 📊 Results
-
-| Model                   | Accuracy |
-| ----------------------- | -------- |
-| Logistic Regression     | 54%      |
-| Custom CNN              | 65%      |
-| VGG16 Transfer Learning | 72%      |
+* Hour of Day
+* Day of Week
+* Month
 
 ---
 
-# 📈 Performance Summary
+# 🧠 Feature Selection Techniques
 
-## Logistic Regression
+## Recursive Feature Elimination with Cross Validation (RFECV)
 
-* Best for simple baseline evaluation
-* Struggled with complex image patterns
+Used to identify the most important features affecting ride prices.
 
-## Custom CNN
+### Selected Important Features
 
-* Better feature learning
-* Improved accuracy over ML baseline
+* Distance
+* Surge Multiplier
+* Weather Conditions
+* Cab Type
+* Hour
+* Month
 
-## VGG16 Transfer Learning
+## Principal Component Analysis (PCA)
 
-* Best overall performance
-* Strong feature extraction from pretrained weights
+Used for dimensionality reduction while retaining 95% variance.
 
 ---
 
-# 🔍 Key Findings
+# 🤖 Machine Learning Models Used
 
-✅ **Best Model:** VGG16 Transfer Learning
-✅ Achieved **72% validation accuracy**
+The following regression models were trained and evaluated:
 
-⚠️ Main challenge:
+1. Ridge Regression
+2. Lasso Regression
+3. Decision Tree Regressor
+4. Random Forest Regressor
+5. Gradient Boosting Regressor
+6. XGBoost Regressor
 
-* Moderate damage category had the lowest F1-score across all models.
+---
+
+# 📊 Model Performance
+
+| Model             | R² Score | RMSE | MAE  |
+| ----------------- | -------- | ---- | ---- |
+| Ridge Regression  | 0.495    | 6.04 | 5.06 |
+| Lasso Regression  | 0.471    | 6.18 | 4.96 |
+| Decision Tree     | 0.910    | 2.54 | 1.52 |
+| Random Forest     | 0.939    | 2.09 | 1.30 |
+| Gradient Boosting | 0.947    | 1.94 | 1.20 |
+| XGBoost           | 0.952    | 1.84 | 1.14 |
+
+---
+
+# 🏆 Best Model
+
+## XGBoost Regressor
+
+The XGBoost model achieved the best results:
+
+* **R² Score:** 0.952
+* **RMSE:** 1.84
+* **MAE:** 1.14
+
+### Why XGBoost Performed Best
+
+* Handles non-linear relationships effectively
+* Robust against outliers
+* Supports regularization
+* Efficient handling of missing values
+* Parallel processing for faster training
+
+---
+
+# 📈 Key Insights
+
+* Distance strongly affects ride fare
+* Weather conditions impact demand and pricing
+* Surge multiplier is one of the most important features
+* Peak ride demand occurs during:
+
+  * Office commute hours
+  * Weekends
+  * Rainy and cloudy weather
 
 ---
 
 # 🚀 Future Improvements
 
-* Increase dataset size
-* Add more moderate damage examples
-* Use advanced architectures like:
-
-  * ResNet
-  * EfficientNet
-  * Vision Transformers (ViT)
-* Apply image augmentation
+* Integrate real-time traffic data
+* Add deep learning models
 * Deploy as a web application
-
----
-
-# 🧠 Technologies Used
-
-* Python
-* TensorFlow / Keras
-* Scikit-learn
-* OpenCV
-* NumPy
-* Matplotlib
+* Real-time fare prediction API
+* Improve prediction using live weather data
 
 ---
 
 # 📁 Project Structure
 
-```bash
-Vehicle-Damage-Classification/
+```bash id="str9u1"
+Uber-Price-Prediction/
 │
-├── dataset/
 ├── uber_price_prediction.py
 ├── README.md
 └── requirements.txt
@@ -196,14 +197,16 @@ Vehicle-Damage-Classification/
 
 # ▶️ Installation
 
-```bash
-git clone https://github.com/your-username/vehicle-damage-classification.git
-cd vehicle-damage-classification
+Clone the repository:
+
+```bash id="xw2j1c"
+git clone https://github.com/your-username/uber-price-prediction.git
+cd uber-price-prediction
 ```
 
 Install dependencies:
 
-```bash
+```bash id="jc0e7n"
 pip install -r requirements.txt
 ```
 
@@ -211,20 +214,49 @@ pip install -r requirements.txt
 
 # ▶️ Run the Project
 
-```bash
+```bash id="8u2h3m"
 python train.py
 ```
 
-or open Jupyter notebooks inside the `notebooks/` folder.
+or open the Jupyter notebooks.
 
 ---
 
-# 📚 Reference
+# 📊 Evaluation Metrics
 
-A. Shirode, T. Rathod, P. Wanjari and A. Halbe,
-**"Car Damage Detection and Assessment Using CNN"**,
-2022 IEEE Delhi Section Conference (DELCON).
-DOI: 10.1109/DELCON54057.2022.9752971
+The models were evaluated using:
+
+* R² Score
+* RMSE (Root Mean Squared Error)
+* MAE (Mean Absolute Error)
 
 ---
 
+# 📚 Research References
+
+1. P. Cohen et al., *Using Big Data to Estimate Consumer Surplus: The Case of Uber*, NBER, 2016.
+
+2. T. Chen and C. Guestrin, *XGBoost: A Scalable Tree Boosting System*, ACM SIGKDD, 2016.
+
+3. L. Breiman, *Random Forests*, Machine Learning Journal, 2001.
+
+---
+
+# 🙌 Acknowledgements
+
+Special thanks to:
+
+* Kaggle for the dataset
+* Open-source ML community
+* Research contributors
+
+---
+
+# 👨‍💻 Authors
+
+* Brinda Jadwani
+* Ridhhi Patel
+
+Dhirubhai Ambani University, Gandhinagar, India
+
+---
